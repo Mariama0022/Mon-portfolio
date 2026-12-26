@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   Identité visuelle éditoriale — Mariama BA
+   Mode clair (défaut) : Ivoire, Anthracite doux & Bordeaux profond
+   Mode sombre (.dark) : Charbon chaud, Ivoire & Bordeaux velours
+   ========================================================= */
+:root {
+  color-scheme: light;
+
+  --paper: 247 244 238;          /* #F7F4EE — ivoire / crème doux */
+  --paper-subtle: 239 233 223;   /* #EFE9DF — beige très clair */
+  --paper-elevated: 252 250 246; /* #FCFAF6 — papier élevé */
+
+  --ink: 36 33 31;               /* #24211F — noir profond chaud */
+  --ink-secondary: 74 69 64;     /* #4A4540 — texte courant */
+  --ink-muted: 119 113 107;      /* #77716B — gris chaud */
+  --ink-faint: 145 138 130;      /* #918A82 — légendes */
+
+  --rule: 222 216 206;           /* #DED8CE — bordure discrète */
+  --rule-strong: 196 188 176;    /* #C4BCB0 — filet appuyé */
+
+  --burgundy: 118 47 67;         /* #762F43 — bordeaux élégant */
+  --burgundy-hover: 92 34 51;    /* #5C2233 — bordeaux profond */
+  --burgundy-soft: 118 47 67;
+  --burgundy-fg: 250 247 242;    /* crème sur bouton */
+
+  --olive: 88 99 75;             /* #58634B — vert olive discret */
+
+  --scrollbar-track: #EFE9DF;
+  --scrollbar-thumb: #C9C0B3;
+  --scrollbar-thumb-hover: #A89E90;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --paper: 21 19 18;             /* #151312 — noir chaud */
+  --paper-subtle: 31 27 26;      /* #1F1B1A — espresso doux */
+  --paper-elevated: 39 34 32;    /* #272220 — papier nuit */
+
+  --ink: 243 238 230;            /* #F3EEE6 — crème */
+  --ink-secondary: 212 204 194;  /* #D4CCC2 — lin clair */
+  --ink-muted: 178 170 160;      /* #B2AAA0 — pierre douce */
+  --ink-faint: 132 124 115;      /* #847C73 — légendes */
+
+  --rule: 52 46 43;              /* #342E2B — filet nuit */
+  --rule-strong: 76 68 62;       /* #4C443E — filet appuyé */
+
+  --burgundy: 204 128 147;       /* #CC8093 — bordeaux doux lisible */
+  --burgundy-hover: 222 158 174; /* #DE9EAE */
+  --burgundy-soft: 204 128 147;
+  --burgundy-fg: 21 19 18;       /* noir chaud sur bouton */
+
+  --olive: 148 166 130;          /* #94A682 — sauge olive */
+
+  --scrollbar-track: #151312;
+  --scrollbar-thumb: #3B3531;
+  --scrollbar-thumb-hover: #534A44;
+}
+
+@layer base {
+  html {
+    background-color: rgb(var(--paper));
+    color: rgb(var(--ink));
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: rgb(var(--paper));
+    color: rgb(var(--ink));
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background-color: rgb(var(--burgundy) / 0.18);
+    color: rgb(var(--ink));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--burgundy));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .container-editorial {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12;
+  }
+
+  .btn-editorial-primary {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-[4px] bg-burgundy px-6 py-3.5 text-[15px] font-medium tracking-wide text-burgundy-fg transition-colors duration-200 hover:bg-burgundy-hover;
+  }
+
+  .btn-editorial-secondary {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-[4px] border border-rule-strong bg-transparent px-6 py-3.5 text-[15px] font-medium tracking-wide text-ink transition-colors duration-200 hover:border-burgundy hover:text-burgundy;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-2 pb-1 text-[15px] font-medium text-ink transition-colors duration-200 hover:text-burgundy;
+  }
+
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.45;
+    transition: opacity 0.2s ease, transform 0.25s ease;
+  }
+
+  .link-underline:hover::after {
+    opacity: 1;
+  }
+
+  .field-underline {
+    @apply w-full border-0 border-b border-rule-strong bg-transparent px-0 py-3 text-base text-ink placeholder-ink-faint transition-colors duration-200 focus:border-burgundy focus:outline-none;
+  }
+}
+
+/* Apparition éditoriale discrète au défilement */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Barre de défilement discrète */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-editorial-in {
+    animation: none !important;
+  }
+}
