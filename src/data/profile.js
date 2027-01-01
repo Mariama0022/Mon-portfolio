@@ -8,8 +8,8 @@ export const profile = {
   fullName: 'Mariama BA',
   initials: 'MB',
   role: {
-    fr: 'Développeur Fullstack',
-    en: 'Fullstack Developer',
+    fr: 'Développeuse Full-stack',
+    en: 'Full-stack Developer',
   },
   heroSummary: {
     fr: 'Étudiante en informatique (UN-CHK) et formée à Orange Digital Center / Sonatel Academy. Je conçois des applications web et mobiles claires, utiles et bien structurées.',
@@ -102,8 +102,8 @@ export const profile = {
 
   about: {
     lead: {
-      fr: 'Développeur Fullstack basée à Dakar, je conçois des applications web et mobiles claires, utiles et maintenables.',
-      en: 'Fullstack Developer based in Dakar, building clear, useful, and maintainable web and mobile applications.',
+      fr: 'Développeuse Full-stack basée à Dakar, je conçois des applications web et mobiles claires, utiles et maintenables.',
+      en: 'Full-stack Developer based in Dakar, building clear, useful, and maintainable web and mobile applications.',
     },
   },
 };

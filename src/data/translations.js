@@ -5,11 +5,11 @@
 export const translations = {
   fr: {
     meta: {
-      title: 'Mariama BA — Développeur Fullstack',
+      title: 'Mariama BA — Développeuse Full-stack',
       description:
-        'Portfolio de Mariama BA, Développeur Fullstack basée à Dakar, Sénégal.',
+        'Portfolio de Mariama BA, Développeuse Full-stack basée à Dakar, Sénégal.',
       ogDescription:
-        'Développeur Fullstack — Web, Backend, Bases de données et Mobile.',
+        'Développeuse Full-stack — Web, Backend, Bases de données et Mobile.',
     },
     a11y: {
       skipToMain: 'Aller au contenu principal',
@@ -46,7 +46,7 @@ export const translations = {
       index: '01',
       eyebrow: 'À propos',
       title: 'Moi, c’est Mariama.',
-      description: 'Étudiante en informatique & Développeur Fullstack à Dakar.',
+      description: 'Étudiante en informatique & Développeuse Full-stack à Dakar.',
       educationHeading: 'Parcours',
       languagesHeading: 'Langues',
     },
@@ -153,7 +153,7 @@ export const translations = {
         'Écrivez-moi directement à bamariama952@gmail.com (service EmailJS/Formspree à connecter).',
     },
     footer: {
-      roleShort: 'Développeur Fullstack',
+      roleShort: 'Développeuse Full-stack',
       rights: 'Tous droits réservés.',
       backToTop: 'Haut',
     },
@@ -161,11 +161,11 @@ export const translations = {
 
   en: {
     meta: {
-      title: 'Mariama BA — Fullstack Developer',
+      title: 'Mariama BA — Full-stack Developer',
       description:
-        'Portfolio of Mariama BA, Fullstack Developer based in Dakar, Senegal.',
+        'Portfolio of Mariama BA, Full-stack Developer based in Dakar, Senegal.',
       ogDescription:
-        'Fullstack Developer — Web, Backend, Databases & Mobile.',
+        'Full-stack Developer — Web, Backend, Databases & Mobile.',
     },
     a11y: {
       skipToMain: 'Skip to main content',
@@ -202,7 +202,7 @@ export const translations = {
       index: '01',
       eyebrow: 'About',
       title: 'I’m Mariama.',
-      description: 'Computer science student & Fullstack Developer in Dakar.',
+      description: 'Computer science student & Full-stack Developer in Dakar.',
       educationHeading: 'Education',
       languagesHeading: 'Languages',
     },
@@ -309,7 +309,7 @@ export const translations = {
         'Email me directly at bamariama952@gmail.com (EmailJS/Formspree to connect).',
     },
     footer: {
-      roleShort: 'Fullstack Developer',
+      roleShort: 'Full-stack Developer',
       rights: 'All rights reserved.',
       backToTop: 'Top',
     },

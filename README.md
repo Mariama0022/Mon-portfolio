@@ -1,6 +1,6 @@
 # Portfolio professionnel — Mariama BA
 
-Vitrine personnelle de **Mariama BA**, **Développeur Fullstack** et étudiante en informatique basée à Dakar (Sénégal), présentant son parcours, ses compétences techniques, ses projets académiques issus de GitHub, son CV PDF téléchargeable et ses coordonnées.
+Vitrine personnelle de **Mariama BA**, **Développeuse Full-stack** et étudiante en informatique basée à Dakar (Sénégal), présentant son parcours, ses compétences techniques, ses projets académiques issus de GitHub, son CV PDF téléchargeable et ses coordonnées.
 
 ---
 
@@ -256,7 +256,7 @@ Une fois le dossier poussé sur un dépôt **GitHub**, vous pouvez le publier gr
 
 ## 11. Auteure
 
-**Mariama BA** — Développeur Fullstack
+**Mariama BA** — Développeuse Full-stack
 - E-mail : [bamariama952@gmail.com](mailto:bamariama952@gmail.com)
 - GitHub : [github.com/Mariama0022](https://github.com/Mariama0022)
 - LinkedIn : [linkedin.com/in/mariama-ba-042145257](https://www.linkedin.com/in/mariama-ba-042145257/)

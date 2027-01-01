@@ -40,8 +40,8 @@ export const projects = [
       ],
     },
     role: {
-      fr: 'Développement Fullstack académique',
-      en: 'Academic Fullstack development',
+      fr: 'Développement Full-stack académique',
+      en: 'Academic Full-stack development',
     },
     technologies: ['Laravel', 'Vue.js', 'Pinia', 'Tailwind CSS', 'SQLite'],
     image: null,
@@ -82,8 +82,8 @@ export const projects = [
       ],
     },
     role: {
-      fr: 'Développement Fullstack académique',
-      en: 'Academic Fullstack development',
+      fr: 'Développement Full-stack académique',
+      en: 'Academic Full-stack development',
     },
     technologies: ['Laravel', 'Inertia.js', 'Vue.js', 'TypeScript', 'jsQR'],
     image: null,
@@ -192,8 +192,8 @@ export const projects = [
       en: 'Decoupled frontend & TypeScript API',
     },
     description: {
-      fr: 'Socle Fullstack séparant une interface React (Vite) et une API Node.js / Express / Sequelize connectée à MySQL.',
-      en: 'Fullstack foundation pairing a React (Vite) frontend with a Node.js / Express / Sequelize MySQL API.',
+      fr: 'Socle Full-stack séparant une interface React (Vite) et une API Node.js / Express / Sequelize connectée à MySQL.',
+      en: 'Full-stack foundation pairing a React (Vite) frontend with a Node.js / Express / Sequelize MySQL API.',
     },
     highlights: {
       fr: [
@@ -208,8 +208,8 @@ export const projects = [
       ],
     },
     role: {
-      fr: 'Mise en place Fullstack académique',
-      en: 'Academic Fullstack setup',
+      fr: 'Mise en place Full-stack académique',
+      en: 'Academic Full-stack setup',
     },
     technologies: ['React.js', 'Node.js', 'TypeScript', 'Express', 'MySQL', 'Vitest'],
     image: null,
