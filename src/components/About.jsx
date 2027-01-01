@@ -1,109 +1,112 @@
+import { useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { useScrollProgressVar } from '../hooks/useScrollMotion';
 import { profile } from '../data/profile';
 import Reveal from './Reveal';
-import SectionHeader from './SectionHeader';
 
+/**
+ * Section « À propos / Mon parcours » ultra-épurée, inspirée du rythme éditorial
+ * aéré de la référence : beaucoup de souffle, zéro surcharge.
+ */
 export default function About() {
+  const timelineRef = useRef(null);
   const { t, pick } = useLanguage();
+  useScrollProgressVar(timelineRef, '--progress');
 
   return (
-    <section id="a-propos" className="py-24 sm:py-28">
+    <section id="a-propos" className="py-24 sm:py-32">
       <div className="container-editorial">
-        <SectionHeader
-          index={t.about.index}
-          eyebrow={t.about.eyebrow}
-          title={t.about.title}
-          description={t.about.description}
-        />
+        <div className="grid items-start gap-16 lg:grid-cols-12 lg:gap-20">
+          {/* Colonne gauche — signature éditoriale minimaliste */}
+          <div className="lg:col-span-5">
+            <Reveal variant="up">
+              <div className="mb-4 flex items-center gap-3 text-[13px] font-medium uppercase tracking-[0.18em] text-ink-muted">
+                <span className="font-mono text-burgundy">{t.about.index}</span>
+                <span className="h-px w-8 bg-rule-strong" aria-hidden="true" />
+                <span>{t.about.eyebrow}</span>
+              </div>
+            </Reveal>
 
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-          {/* Récit personnel & démarche */}
-          <Reveal className="lg:col-span-5">
-            <p className="font-serif text-2xl font-medium leading-[1.35] text-ink sm:text-[28px]">
-              {pick(profile.about.lead)}
+            <Reveal variant="wipe" delay={80}>
+              <h2 className="font-serif text-5xl font-medium leading-[1.02] tracking-tight text-ink sm:text-6xl xl:text-[64px]">
+                {t.about.title}
+              </h2>
+            </Reveal>
+
+            <Reveal variant="up" delay={160}>
+              <p className="mt-7 max-w-lg text-lg leading-[1.75] text-ink-secondary">
+                {pick(profile.about.lead)}
+              </p>
+            </Reveal>
+
+            {/* Langues sur une seule ligne épurée */}
+            <Reveal variant="up" delay={240}>
+              <div className="mt-10 border-t border-rule pt-6">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-ink-faint">
+                  {t.about.languagesHeading}
+                </p>
+                <div className="flex flex-wrap gap-x-7 gap-y-2 text-[15px]">
+                  {profile.languages.map((lang) => (
+                    <span key={pick(lang.name)} className="text-ink">
+                      <span className="font-medium">{pick(lang.name)}</span>{' '}
+                      <span className="italic text-ink-muted">
+                        ({pick(lang.level)})
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Colonne droite — frise chronologique ultra-aérée animée au scroll */}
+          <div ref={timelineRef} className="relative lg:col-span-7 lg:pl-8">
+            <p className="mb-8 text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">
+              {t.about.educationHeading}
             </p>
 
-            <div className="mt-7 space-y-5 text-base leading-[1.8] text-ink-secondary sm:text-[17px]">
-              {profile.about.paragraphs.map((paragraph, idx) => (
-                <p key={idx}>{pick(paragraph)}</p>
-              ))}
-            </div>
+            <div className="relative pl-8 sm:pl-12">
+              {/* Ligne grise de fond */}
+              <div
+                className="pointer-events-none absolute bottom-2 left-0 top-2 w-px bg-rule"
+                aria-hidden="true"
+              />
+              {/* Ligne bordeaux animée au scroll */}
+              <div
+                className="timeline-progress-fill pointer-events-none absolute bottom-2 left-0 top-2 w-[2px] -translate-x-[0.5px] bg-burgundy"
+                aria-hidden="true"
+              />
 
-            {/* Langues */}
-            <div className="mt-10 border-t border-rule pt-7">
-              <h3 className="text-[13px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
-                {t.about.languagesHeading}
-              </h3>
-              <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3">
-                {profile.languages.map((lang) => (
-                  <div
-                    key={pick(lang.name)}
-                    className="flex items-baseline justify-between border-b border-rule/70 pb-2 text-[15px]"
-                  >
-                    <dt className="font-medium text-ink">{pick(lang.name)}</dt>
-                    <dd className="text-[13px] text-ink-muted">{pick(lang.level)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </Reveal>
-
-          {/* Parcours académique, formations & démarche */}
-          <div className="space-y-12 lg:col-span-7">
-            {/* Formations & diplômes */}
-            <Reveal>
-              <h3 className="mb-4 text-[13px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
-                {t.about.educationHeading}
-              </h3>
-              <ol className="divide-y divide-rule border-y border-rule">
+              <ol className="space-y-12">
                 {profile.education.map((edu, idx) => (
-                  <li key={idx} className="grid gap-2 py-6 sm:grid-cols-12 sm:gap-6">
-                    <div className="font-mono text-[13px] uppercase tracking-[0.1em] text-burgundy sm:col-span-3 sm:pt-1">
-                      {pick(edu.period)}
-                    </div>
-                    <div className="sm:col-span-9">
-                      <h4 className="font-serif text-[26px] font-medium leading-snug text-ink">
+                  <Reveal key={idx} variant="right" delay={idx * 110}>
+                    <li className="group relative">
+                      {/* Point bordeaux discret sur la frise */}
+                      <span
+                        className="absolute -left-8 top-2.5 h-2.5 w-2.5 -translate-x-[4.5px] rounded-full border-2 border-burgundy bg-paper transition-colors duration-300 group-hover:bg-burgundy sm:-left-12"
+                        aria-hidden="true"
+                      />
+
+                      <span className="font-mono text-[13px] font-medium uppercase tracking-[0.14em] text-burgundy">
+                        {pick(edu.period)}
+                      </span>
+
+                      <h3 className="mt-1.5 font-serif text-3xl font-medium leading-tight text-ink transition-transform duration-300 group-hover:translate-x-1 sm:text-[34px]">
                         {pick(edu.title)}
-                      </h4>
-                      <p className="mt-1 text-[15px] font-medium text-ink-secondary">
-                        {pick(edu.institution)}
-                      </p>
-                      <p className="mt-1 text-[13px] uppercase tracking-[0.12em] text-ink-faint">
+                      </h3>
+
+                      <p className="mt-1.5 text-base text-ink-muted">
+                        {pick(edu.institution)}{' '}
+                        <span className="text-rule-strong" aria-hidden="true">
+                          ·
+                        </span>{' '}
                         {pick(edu.status)}
                       </p>
-                      {edu.detail && (
-                        <p className="mt-2.5 text-[15px] leading-relaxed text-ink-muted">
-                          {pick(edu.detail)}
-                        </p>
-                      )}
-                    </div>
-                  </li>
+                    </li>
+                  </Reveal>
                 ))}
               </ol>
-            </Reveal>
-
-            {/* Démarche, intérêts & objectifs */}
-            <Reveal delay={80}>
-              <dl className="divide-y divide-rule border-y border-rule">
-                {profile.about.items.map((item, idx) => (
-                  <div key={item.id} className="grid gap-2 py-5 sm:grid-cols-12 sm:gap-6">
-                    <dt className="sm:col-span-4">
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs text-burgundy/80">
-                          0{idx + 1}
-                        </span>
-                        <span className="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink">
-                          {pick(item.label)}
-                        </span>
-                      </div>
-                    </dt>
-                    <dd className="text-base leading-[1.75] text-ink-secondary sm:col-span-8">
-                      {pick(item.content)}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
+            </div>
           </div>
         </div>
       </div>

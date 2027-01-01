@@ -3,7 +3,6 @@ import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-reac
 import { useLanguage } from '../context/LanguageContext';
 import { profile } from '../data/profile';
 import Reveal from './Reveal';
-import SectionHeader from './SectionHeader';
 
 const initialFormState = {
   name: '',
@@ -27,27 +26,16 @@ export default function Contact() {
     const subject = values.subject.trim();
     const message = values.message.trim();
 
-    if (!name) {
-      nextErrors.name = t.contact.errors.nameRequired;
-    } else if (name.length < 2) {
-      nextErrors.name = t.contact.errors.nameShort;
-    }
+    if (!name) nextErrors.name = t.contact.errors.nameRequired;
+    else if (name.length < 2) nextErrors.name = t.contact.errors.nameShort;
 
-    if (!email) {
-      nextErrors.email = t.contact.errors.emailRequired;
-    } else if (!emailPattern.test(email)) {
-      nextErrors.email = t.contact.errors.emailInvalid;
-    }
+    if (!email) nextErrors.email = t.contact.errors.emailRequired;
+    else if (!emailPattern.test(email)) nextErrors.email = t.contact.errors.emailInvalid;
 
-    if (!subject) {
-      nextErrors.subject = t.contact.errors.subjectRequired;
-    }
+    if (!subject) nextErrors.subject = t.contact.errors.subjectRequired;
 
-    if (!message) {
-      nextErrors.message = t.contact.errors.messageRequired;
-    } else if (message.length < 15) {
-      nextErrors.message = t.contact.errors.messageShort;
-    }
+    if (!message) nextErrors.message = t.contact.errors.messageRequired;
+    else if (message.length < 15) nextErrors.message = t.contact.errors.messageShort;
 
     return nextErrors;
   };
@@ -55,26 +43,17 @@ export default function Contact() {
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }));
-    }
-    if (feedback) {
-      setFeedback(null);
-    }
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
+    if (feedback) setFeedback(null);
   };
 
   /**
-   * Soumission du formulaire de contact.
-   *
-   * Aucun service d'envoi (Formspree, EmailJS ou API personnelle) n'est encore configuré.
-   * Pour éviter de simuler un faux envoi réussi, un message clair informe l'utilisateur.
-   * Remplacez la section `setFeedback(...)` ci-dessous par votre appel réseau réel.
+   * Aucun service d'envoi (Formspree / EmailJS / API) n'est encore connecté.
+   * Remplacez `setFeedback(...)` ci-dessous pour activer l'envoi réel.
    */
   const handleSubmit = (event) => {
     event.preventDefault();
     const validationErrors = validate(formData);
-
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       setFeedback(null);
@@ -83,7 +62,6 @@ export default function Contact() {
 
     setErrors({});
     setFeedback({
-      type: 'info',
       title: t.contact.notConfiguredTitle,
       text: t.contact.notConfiguredText,
     });
@@ -116,49 +94,55 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-24 sm:py-28">
+    <section id="contact" className="studio-band border-t border-white/10 py-24 sm:py-28">
       <div className="container-editorial">
-        <SectionHeader
-          index={t.contact.index}
-          eyebrow={t.contact.eyebrow}
-          title={t.contact.title}
-          description={t.contact.description}
-        />
+        <Reveal variant="up" className="mb-14 grid gap-5 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <div className="mb-3 flex items-center gap-3 text-[13px] font-medium uppercase tracking-[0.18em] text-[#BEB5AB]">
+              <span className="font-mono text-[#CC8093]">{t.contact.index}</span>
+              <span className="h-px w-8 bg-white/20" aria-hidden="true" />
+              <span>{t.contact.eyebrow}</span>
+            </div>
+            <h2 className="font-serif text-4xl font-medium leading-[1.04] tracking-tight text-[#F7F4EE] sm:text-5xl xl:text-[58px]">
+              {t.contact.title}
+            </h2>
+          </div>
+
+          <p className="max-w-xl text-base leading-relaxed text-[#BEB5AB] lg:col-span-5 lg:justify-self-end lg:text-right">
+            {t.contact.description}
+          </p>
+        </Reveal>
 
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Coordonnées & réseaux */}
-          <Reveal className="lg:col-span-5">
-            <h3 className="font-serif text-2xl font-medium text-ink">
+          <Reveal variant="left" className="lg:col-span-5">
+            <h3 className="font-serif text-2xl font-medium text-[#F7F4EE]">
               {t.contact.detailsHeading}
             </h3>
 
-            <dl className="mt-6 divide-y divide-rule border-y border-rule">
+            <dl className="mt-5 divide-y divide-white/10 border-y border-white/10">
               {contactRows.map((row) => {
                 const Icon = row.icon;
                 return (
                   <div key={row.label} className="flex items-start gap-4 py-5">
                     <Icon
-                      className="mt-0.5 h-4 w-4 shrink-0 text-burgundy stroke-[1.75]"
+                      className="mt-1 h-4 w-4 shrink-0 text-[#CC8093] stroke-[1.75]"
                       aria-hidden="true"
                     />
                     <div className="min-w-0">
-                      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-faint">
+                      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9E958A]">
                         {row.label}
                       </dt>
-                      <dd className="mt-1 text-base text-ink">
+                      <dd className="mt-1 text-base text-[#F7F4EE]">
                         {row.value && row.href ? (
                           <a
                             href={row.href}
-                            className="break-all transition-colors hover:text-burgundy"
+                            className="break-all transition-colors hover:text-[#CC8093]"
                           >
                             {row.value}
                           </a>
-                        ) : row.value ? (
-                          <span>{row.value}</span>
                         ) : (
-                          <span className="italic text-ink-faint">
-                            {t.contact.toFill}
-                          </span>
+                          <span>{row.value || t.contact.toFill}</span>
                         )}
                       </dd>
                     </div>
@@ -167,59 +151,45 @@ export default function Contact() {
               })}
             </dl>
 
-            <div className="mt-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-faint">
-                {t.contact.socialHeading}
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-6">
-                {socials.map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <li key={social.label}>
-                      {social.href ? (
-                        <a
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="link-underline"
-                        >
-                          <Icon className="h-4 w-4 text-burgundy" aria-hidden="true" />
-                          <span>{social.label}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <span className="inline-flex items-center gap-2 text-[15px] italic text-ink-faint">
-                          <Icon className="h-4 w-4" aria-hidden="true" />
-                          <span>
-                            {social.label} ({t.contact.toFill.toLowerCase()})
-                          </span>
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+            <ul className="mt-8 flex flex-wrap gap-7">
+              {socials.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <li key={social.label}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 border-b border-white/35 pb-1 text-[15px] font-medium text-[#F7F4EE] transition-colors hover:border-[#CC8093] hover:text-[#CC8093]"
+                    >
+                      <Icon className="h-4 w-4 text-[#CC8093]" aria-hidden="true" />
+                      <span>{social.label}</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </Reveal>
 
-          {/* Formulaire éditorial souligné */}
-          <Reveal delay={80} className="lg:col-span-7">
-            <h3 className="font-serif text-2xl font-medium text-ink">
+          {/* Formulaire épuré */}
+          <Reveal variant="right" delay={80} className="lg:col-span-7">
+            <h3 className="font-serif text-2xl font-medium text-[#F7F4EE]">
               {t.contact.formHeading}
             </h3>
-            <p className="mt-2 text-[15px] text-ink-muted">{t.contact.formNote}</p>
+            <p className="mt-1.5 text-sm text-[#BEB5AB]">{t.contact.formNote}</p>
 
             <form
               onSubmit={handleSubmit}
               noValidate
               aria-label={t.a11y.contactForm}
-              className="mt-8 space-y-7"
+              className="mt-7 space-y-6"
             >
-              <div className="grid gap-7 sm:grid-cols-2">
+              <div className="grid gap-6 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-secondary"
+                    className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#D4CCC2]"
                   >
                     {t.contact.nameLabel} *
                   </label>
@@ -231,22 +201,19 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder={t.contact.namePlaceholder}
                     aria-invalid={Boolean(errors.name)}
-                    aria-describedby={errors.name ? 'error-name' : undefined}
-                    className={`field-underline mt-1 ${
-                      errors.name ? 'border-burgundy' : ''
+                    className={`mt-1 w-full border-0 border-b bg-transparent px-0 py-3 text-base text-[#F7F4EE] placeholder-[#847C73] transition-colors focus:border-[#CC8093] focus:outline-none ${
+                      errors.name ? 'border-[#CC8093]' : 'border-white/25'
                     }`}
                   />
                   {errors.name && (
-                    <p id="error-name" className="mt-1.5 text-sm text-burgundy">
-                      {errors.name}
-                    </p>
+                    <p className="mt-1.5 text-sm text-[#DE9EAE]">{errors.name}</p>
                   )}
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-secondary"
+                    className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#D4CCC2]"
                   >
                     {t.contact.emailLabel} *
                   </label>
@@ -258,15 +225,12 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder={t.contact.emailPlaceholder}
                     aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? 'error-email' : undefined}
-                    className={`field-underline mt-1 ${
-                      errors.email ? 'border-burgundy' : ''
+                    className={`mt-1 w-full border-0 border-b bg-transparent px-0 py-3 text-base text-[#F7F4EE] placeholder-[#847C73] transition-colors focus:border-[#CC8093] focus:outline-none ${
+                      errors.email ? 'border-[#CC8093]' : 'border-white/25'
                     }`}
                   />
                   {errors.email && (
-                    <p id="error-email" className="mt-1.5 text-sm text-burgundy">
-                      {errors.email}
-                    </p>
+                    <p className="mt-1.5 text-sm text-[#DE9EAE]">{errors.email}</p>
                   )}
                 </div>
               </div>
@@ -274,7 +238,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-secondary"
+                  className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#D4CCC2]"
                 >
                   {t.contact.subjectLabel} *
                 </label>
@@ -286,57 +250,54 @@ export default function Contact() {
                   onChange={handleChange}
                   placeholder={t.contact.subjectPlaceholder}
                   aria-invalid={Boolean(errors.subject)}
-                  aria-describedby={errors.subject ? 'error-subject' : undefined}
-                  className={`field-underline mt-1 ${
-                    errors.subject ? 'border-burgundy' : ''
+                  className={`mt-1 w-full border-0 border-b bg-transparent px-0 py-3 text-base text-[#F7F4EE] placeholder-[#847C73] transition-colors focus:border-[#CC8093] focus:outline-none ${
+                    errors.subject ? 'border-[#CC8093]' : 'border-white/25'
                   }`}
                 />
                 {errors.subject && (
-                  <p id="error-subject" className="mt-1.5 text-sm text-burgundy">
-                    {errors.subject}
-                  </p>
+                  <p className="mt-1.5 text-sm text-[#DE9EAE]">{errors.subject}</p>
                 )}
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-secondary"
+                  className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#D4CCC2]"
                 >
                   {t.contact.messageLabel} *
                 </label>
                 <textarea
                   id="contact-message"
                   name="message"
-                  rows={5}
+                  rows={4}
                   value={formData.message}
                   onChange={handleChange}
                   placeholder={t.contact.messagePlaceholder}
                   aria-invalid={Boolean(errors.message)}
-                  aria-describedby={errors.message ? 'error-message' : undefined}
-                  className={`field-underline mt-1 resize-y ${
-                    errors.message ? 'border-burgundy' : ''
+                  className={`mt-1 w-full resize-y border-0 border-b bg-transparent px-0 py-3 text-base text-[#F7F4EE] placeholder-[#847C73] transition-colors focus:border-[#CC8093] focus:outline-none ${
+                    errors.message ? 'border-[#CC8093]' : 'border-white/25'
                   }`}
                 />
                 {errors.message && (
-                  <p id="error-message" className="mt-1.5 text-sm text-burgundy">
-                    {errors.message}
-                  </p>
+                  <p className="mt-1.5 text-sm text-[#DE9EAE]">{errors.message}</p>
                 )}
               </div>
 
               {feedback && (
                 <div
                   role="status"
-                  className="border-l-2 border-burgundy bg-paper-subtle px-5 py-4 text-[15px] leading-relaxed text-ink-secondary"
+                  className="border-l-2 border-[#CC8093] bg-white/[0.05] px-5 py-4 text-[15px] leading-relaxed text-[#E6DFD6]"
                 >
-                  <p className="font-semibold text-ink">{feedback.title}</p>
+                  <p className="font-semibold text-[#F7F4EE]">{feedback.title}</p>
                   <p className="mt-1">{feedback.text}</p>
                 </div>
               )}
 
               <div className="pt-2">
-                <button type="submit" className="btn-editorial-primary">
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-[4px] bg-[#F7F4EE] px-7 py-3.5 text-[15px] font-semibold tracking-wide text-[#1B1716] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white"
+                >
                   <span>{t.contact.send}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </button>

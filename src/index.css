@@ -4,8 +4,9 @@
 
 /* =========================================================
    Identité visuelle éditoriale — Mariama BA
-   Mode clair (défaut) : Ivoire, Anthracite doux & Bordeaux profond
-   Mode sombre (.dark) : Charbon chaud, Ivoire & Bordeaux velours
+   Mode clair (défaut) : Ivoire, Anthracite doux & Bordeaux
+   Mode sombre (.dark) : Noir chaud, Crème & Bordeaux doux
+   Alternance de bandes claires et studio sombre pour un rythme cinématique
    ========================================================= */
 :root {
   color-scheme: light;
@@ -29,6 +30,17 @@
 
   --olive: 88 99 75;             /* #58634B — vert olive discret */
 
+  /* Bandes studio contrastées (inspirées du rythme éditorial alterné) */
+  --studio-bg: 27 23 22;         /* #1B1716 — noir espresso chaud */
+  --studio-surface: 38 32 30;    /* #26201E */
+  --studio-ink: 247 244 238;     /* #F7F4EE */
+  --studio-muted: 190 181 171;   /* #BEB5AB */
+  --studio-rule: 62 54 50;       /* #3E3632 */
+
+  --cover-dark: 36 31 30;        /* #241F1E */
+  --cover-burgundy: 86 33 48;    /* #562130 */
+  --cover-olive: 59 68 51;       /* #3B4433 */
+
   --scrollbar-track: #EFE9DF;
   --scrollbar-thumb: #C9C0B3;
   --scrollbar-thumb-hover: #A89E90;
@@ -38,7 +50,7 @@
   color-scheme: dark;
 
   --paper: 21 19 18;             /* #151312 — noir chaud */
-  --paper-subtle: 31 27 26;      /* #1F1B1A — espresso doux */
+  --paper-subtle: 30 26 25;      /* #1E1A19 — espresso doux */
   --paper-elevated: 39 34 32;    /* #272220 — papier nuit */
 
   --ink: 243 238 230;            /* #F3EEE6 — crème */
@@ -55,6 +67,16 @@
   --burgundy-fg: 21 19 18;       /* noir chaud sur bouton */
 
   --olive: 148 166 130;          /* #94A682 — sauge olive */
+
+  --studio-bg: 13 11 11;         /* #0D0B0B — noir studio plus profond */
+  --studio-surface: 26 22 21;    /* #1A1615 */
+  --studio-ink: 243 238 230;     /* #F3EEE6 */
+  --studio-muted: 178 170 160;   /* #B2AAA0 */
+  --studio-rule: 48 42 39;       /* #302A27 */
+
+  --cover-dark: 42 36 34;
+  --cover-burgundy: 96 38 55;
+  --cover-olive: 52 62 45;
 
   --scrollbar-track: #151312;
   --scrollbar-thumb: #3B3531;
@@ -73,12 +95,12 @@
     font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
     background-color: rgb(var(--paper));
     color: rgb(var(--ink));
-    overflow-x: hidden;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    overflow-x: clip;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   ::selection {
-    background-color: rgb(var(--burgundy) / 0.18);
+    background-color: rgb(var(--burgundy) / 0.22);
     color: rgb(var(--ink));
   }
 
@@ -91,15 +113,19 @@
 
 @layer components {
   .container-editorial {
-    @apply mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12;
+    @apply mx-auto w-full max-w-[1920px] px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20;
   }
 
   .btn-editorial-primary {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-[4px] bg-burgundy px-6 py-3.5 text-[15px] font-medium tracking-wide text-burgundy-fg transition-colors duration-200 hover:bg-burgundy-hover;
+    @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-[4px] bg-burgundy px-6 py-3.5 text-[15px] font-medium tracking-wide text-burgundy-fg transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-burgundy-hover active:translate-y-0;
   }
 
-  .btn-editorial-secondary {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-[4px] border border-rule-strong bg-transparent px-6 py-3.5 text-[15px] font-medium tracking-wide text-ink transition-colors duration-200 hover:border-burgundy hover:text-burgundy;
+  .btn-editorial-primary svg {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-editorial-primary:hover svg {
+    transform: translate(2px, -2px);
   }
 
   .link-underline {
@@ -114,11 +140,14 @@
     bottom: 0;
     height: 1px;
     background-color: currentColor;
-    opacity: 0.45;
-    transition: opacity 0.2s ease, transform 0.25s ease;
+    transform: scaleX(0.35);
+    transform-origin: left;
+    opacity: 0.55;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
   }
 
   .link-underline:hover::after {
+    transform: scaleX(1);
     opacity: 1;
   }
 
@@ -127,18 +156,187 @@
   }
 }
 
-/* Apparition éditoriale discrète au défilement */
+/* ===========================
+   Studio sombre (bandes contrastées)
+   =========================== */
+.studio-band {
+  background-color: rgb(var(--studio-bg));
+  color: rgb(var(--studio-ink));
+}
+
+.studio-rule {
+  border-color: rgb(var(--studio-rule));
+}
+
+.studio-muted {
+  color: rgb(var(--studio-muted));
+}
+
+/* ===========================
+   Chorégraphie d'animations fluides
+   =========================== */
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, clip-path;
+}
+
+.reveal-up {
+  transform: translateY(32px);
+}
+
+.reveal-left {
+  transform: translateX(-36px);
+}
+
+.reveal-right {
+  transform: translateX(36px);
+}
+
+.reveal-scale {
+  transform: scale(0.94) translateY(20px);
+}
+
+.reveal-wipe {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(20px);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0% 0);
+}
+
+/* Entrée échelonnée du Hero */
+.hero-stagger {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: heroRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-curtain {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.06);
+  animation: heroCurtain 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroCurtain {
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+/* Parallaxe pilotée par --hero-p (0 -> 1) */
+.hero-parallax-text {
+  transform: translate3d(0, calc(var(--hero-p, 0) * -42px), 0);
+  opacity: calc(1 - var(--hero-p, 0) * 0.55);
+  will-change: transform, opacity;
+}
+
+.hero-parallax-photo {
+  transform: translate3d(0, calc(var(--hero-p, 0) * 28px), 0)
+             scale(calc(1 + var(--hero-p, 0) * 0.04));
+  will-change: transform;
+}
+
+/* Ruban continu (marquee lent et raffiné) */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Lignes fines architecturales pour les covers projets */
+.cover-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/* Cartes sticky scroll-stacking des projets */
+.project-stack-card {
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.45s ease;
+  box-shadow: 0 -14px 36px -18px rgba(24, 20, 18, 0.22);
+}
+
+.dark .project-stack-card {
+  box-shadow: 0 -16px 40px -16px rgba(0, 0, 0, 0.65);
+}
+
+/* Halo subtil suivant le curseur sur les covers projets (zéro néon) */
+.spotlight-cover {
+  position: relative;
+}
+
+.spotlight-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(247, 244, 238, 0.14),
+    transparent 60%
+  );
+}
+
+.spotlight-cover:hover::after {
+  opacity: 1;
+}
+
+/* Panorama horizontal sans scrollbar visible */
+.panorama-scroll {
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.panorama-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Barre animée de la frise chronologique (About) */
+.timeline-progress-fill {
+  transform-origin: top;
+  transform: scaleY(var(--progress, 1));
+  transition: transform 0.15s linear;
+}
+
+/* Bande de méthode horizontale */
+.method-progress-fill {
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0.2));
+  transition: transform 0.15s linear;
 }
 
 /* Barre de défilement discrète */
@@ -163,13 +361,19 @@
     scroll-behavior: auto;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .reveal,
+  .hero-stagger,
+  .hero-curtain,
+  .hero-parallax-text,
+  .hero-parallax-photo {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
   }
 
-  .animate-editorial-in {
+  .marquee-track {
     animation: none !important;
   }
 }

@@ -13,8 +13,10 @@ import {
   SiNodedotjs,
   SiPhp,
   SiPostgresql,
+  SiPostman,
   SiReact,
   SiSqlite,
+  SiSwagger,
   SiTypescript,
   SiVuedotjs,
 } from 'react-icons/si';
@@ -41,6 +43,8 @@ const iconMap = {
   git: SiGit,
   github: SiGithub,
   docker: SiDocker,
+  postman: SiPostman,
+  swagger: SiSwagger,
   vscode: VscVscode,
   figma: SiFigma,
   flutter: SiFlutter,
@@ -57,7 +61,7 @@ export default function Skills() {
       : skillCategories.filter((cat) => cat.id === selectedCategory);
 
   return (
-    <section id="competences" className="py-24 sm:py-28">
+    <section id="competences" className="py-20 sm:py-24">
       <div className="container-editorial">
         <SectionHeader
           index={t.skills.index}
@@ -66,10 +70,10 @@ export default function Skills() {
           description={t.skills.description}
         />
 
-        {/* Filtres soulignés minimalistes */}
-        <Reveal className="mb-12">
+        {/* Filtres soulignés */}
+        <Reveal className="mb-10">
           <div
-            className="flex flex-wrap gap-x-7 gap-y-3 border-b border-rule pb-3"
+            className="flex flex-wrap gap-x-8 gap-y-3 border-b border-rule pb-3"
             role="tablist"
             aria-label={t.a11y.filterSkills}
           >
@@ -85,12 +89,12 @@ export default function Skills() {
               }`}
             >
               {t.skills.allCategories}
-              {selectedCategory === 'all' && (
-                <span
-                  className="absolute inset-x-0 -bottom-[13px] h-0.5 bg-burgundy"
-                  aria-hidden="true"
-                />
-              )}
+              <span
+                className={`absolute inset-x-0 -bottom-[13px] h-0.5 bg-burgundy transition-transform duration-300 origin-left ${
+                  selectedCategory === 'all' ? 'scale-x-100' : 'scale-x-0'
+                }`}
+                aria-hidden="true"
+              />
             </button>
 
             {skillCategories.map((category) => {
@@ -109,46 +113,42 @@ export default function Skills() {
                   }`}
                 >
                   {pick(category.title)}
-                  {isActive && (
-                    <span
-                      className="absolute inset-x-0 -bottom-[13px] h-0.5 bg-burgundy"
-                      aria-hidden="true"
-                    />
-                  )}
+                  <span
+                    className={`absolute inset-x-0 -bottom-[13px] h-0.5 bg-burgundy transition-transform duration-300 origin-left ${
+                      isActive ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                    aria-hidden="true"
+                  />
                 </button>
               );
             })}
           </div>
         </Reveal>
 
-        {/* Bandes éditoriales par domaine */}
+        {/* Grille large et épurée — logos officiels en couleur */}
         <div className="divide-y divide-rule border-b border-rule">
-          {visibleCategories.map((category) => (
-            <Reveal key={category.id}>
-              <div className="grid gap-8 py-10 lg:grid-cols-12 lg:gap-12">
-                {/* Intitulé de la catégorie */}
-                <div className="lg:col-span-4">
+          {visibleCategories.map((category, catIdx) => (
+            <Reveal key={category.id} variant="up" delay={catIdx * 60}>
+              <div className="grid gap-6 py-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+                <div className="lg:col-span-3">
                   <h3 className="font-serif text-3xl font-medium text-ink">
                     {pick(category.title)}
                   </h3>
-                  <p className="mt-2 max-w-xs text-[15px] leading-relaxed text-ink-muted">
-                    {pick(category.subtitle)}
-                  </p>
                 </div>
 
-                {/* Liste épurée des technologies (sans barres artificielles) */}
-                <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:col-span-8">
-                  {category.skills.map((skill) => {
+                <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 lg:col-span-9">
+                  {category.skills.map((skill, skillIdx) => {
                     const Icon = iconMap[skill.iconKey];
                     const resolvedLevel = skill.level ? pick(skill.level) : null;
 
                     return (
                       <li
                         key={skill.name}
-                        className="group flex items-start gap-4 border-b border-rule/60 pb-5"
+                        style={{ transitionDelay: `${skillIdx * 35}ms` }}
+                        className="group flex items-center gap-3.5 border border-rule bg-paper-elevated px-4 py-3.5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-burgundy/50 hover:shadow-md"
                       >
                         <span
-                          className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center text-[24px] transition-transform duration-200 group-hover:scale-105"
+                          className="flex h-8 w-8 shrink-0 items-center justify-center text-[25px] transition-transform duration-300 group-hover:scale-110"
                           style={{ color: skill.color }}
                           aria-hidden="true"
                         >
@@ -159,24 +159,15 @@ export default function Skills() {
                           )}
                         </span>
 
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-baseline justify-between gap-2">
-                            <h4 className="text-[17px] font-semibold tracking-tight text-ink">
-                              {skill.name}
-                            </h4>
-                            <span
-                              className={`text-[13px] tracking-wide ${
-                                resolvedLevel
-                                  ? 'font-medium text-burgundy'
-                                  : 'italic text-ink-faint'
-                              }`}
-                            >
-                              {resolvedLevel ?? t.skills.levelUnset}
-                            </span>
-                          </div>
-                          <p className="mt-1.5 text-[15px] leading-relaxed text-ink-muted">
-                            {pick(skill.description)}
-                          </p>
+                        <div className="min-w-0">
+                          <h4 className="truncate text-[16px] font-semibold tracking-tight text-ink">
+                            {skill.name}
+                          </h4>
+                          {resolvedLevel && (
+                            <p className="text-xs font-medium text-burgundy">
+                              {resolvedLevel}
+                            </p>
+                          )}
                         </div>
                       </li>
                     );
@@ -186,15 +177,6 @@ export default function Skills() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal className="mt-6">
-          <p className="text-sm text-ink-faint">
-            {t.skills.editHintBefore}{' '}
-            <code className="font-mono text-burgundy">level</code>{' '}
-            {t.skills.editHintIn}{' '}
-            <code className="font-mono text-burgundy">src/data/skills.js</code>.
-          </p>
-        </Reveal>
       </div>
     </section>
   );

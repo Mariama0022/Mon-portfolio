@@ -7,13 +7,21 @@ import { navigationLinks, profile } from '../data/profile';
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState('#accueil');
 
   const { isDark, toggleTheme } = useTheme();
   const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 24);
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(100, (y / maxScroll) * 100) : 0);
+    };
+
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -54,9 +62,20 @@ export default function Navbar() {
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         isScrolled || isOpen
           ? 'border-b border-rule bg-paper/95 backdrop-blur-md'
-          : 'border-b border-transparent bg-paper/70 backdrop-blur-[2px]'
+          : 'border-b border-transparent bg-paper/75 backdrop-blur-[2px]'
       }`}
     >
+      {/* Barre discrète de progression du scroll */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-transparent"
+        aria-hidden="true"
+      >
+        <div
+          className="h-full bg-burgundy transition-[width] duration-150 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+
       <nav
         className="container-editorial flex h-20 items-center justify-between gap-4"
         aria-label={t.a11y.mainNav}
@@ -67,7 +86,7 @@ export default function Navbar() {
           className="group flex shrink-0 items-center gap-3 text-ink"
           aria-label={`${profile.fullName} — ${t.a11y.backHome}`}
         >
-          <span className="flex h-9 w-9 items-center justify-center border border-burgundy/60 font-serif text-base font-semibold tracking-wider text-burgundy transition-colors duration-200 group-hover:bg-burgundy group-hover:text-burgundy-fg">
+          <span className="flex h-9 w-9 items-center justify-center border border-burgundy/60 font-serif text-base font-semibold tracking-wider text-burgundy transition-all duration-300 group-hover:bg-burgundy group-hover:text-burgundy-fg">
             {profile.initials}
           </span>
           <span className="hidden font-serif text-xl font-medium tracking-tight sm:inline">
@@ -91,12 +110,12 @@ export default function Navbar() {
                   }`}
                 >
                   {t.nav[link.key]}
-                  {isActive && (
-                    <span
-                      className="absolute inset-x-0 -bottom-0.5 h-px bg-burgundy"
-                      aria-hidden="true"
-                    />
-                  )}
+                  <span
+                    className={`absolute inset-x-0 -bottom-0.5 h-px bg-burgundy transition-transform duration-300 ease-out origin-left ${
+                      isActive ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                    aria-hidden="true"
+                  />
                 </a>
               </li>
             );
@@ -105,7 +124,6 @@ export default function Navbar() {
 
         {/* Contrôles sobres : FR / EN, thème clair/sombre, menu mobile */}
         <div className="flex items-center gap-4">
-          {/* Sélecteur de langue éditorial */}
           <div
             role="group"
             aria-label={t.a11y.languageGroup}
@@ -142,22 +160,20 @@ export default function Navbar() {
 
           <span className="h-4 w-px bg-rule" aria-hidden="true" />
 
-          {/* Bouton mode clair / sombre */}
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? t.a11y.switchToLight : t.a11y.switchToDark}
             title={isDark ? t.a11y.switchToLight : t.a11y.switchToDark}
-            className="inline-flex h-8 w-8 items-center justify-center text-ink-secondary transition-colors hover:text-burgundy"
+            className="inline-flex h-9 w-9 items-center justify-center text-ink-secondary transition-transform duration-300 hover:rotate-12 hover:text-burgundy"
           >
             {isDark ? (
-              <Sun className="h-[17px] w-[17px] stroke-[1.6]" aria-hidden="true" />
+              <Sun className="h-[18px] w-[18px] stroke-[1.6]" aria-hidden="true" />
             ) : (
-              <Moon className="h-[17px] w-[17px] stroke-[1.6]" aria-hidden="true" />
+              <Moon className="h-[18px] w-[18px] stroke-[1.6]" aria-hidden="true" />
             )}
           </button>
 
-          {/* Bouton menu mobile */}
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
@@ -176,39 +192,39 @@ export default function Navbar() {
       </nav>
 
       {/* Menu mobile éditorial */}
-      {isOpen && (
-        <div
-          id="mobile-navigation"
-          className="border-t border-rule bg-paper lg:hidden"
-        >
-          <ul className="container-editorial divide-y divide-rule py-2">
-            {navigationLinks.map((link, index) => {
-              const isActive = activeSection === link.href;
-              return (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    aria-current={isActive ? 'location' : undefined}
-                    className={`flex items-center justify-between py-4 text-sm transition-colors ${
-                      isActive
-                        ? 'font-medium text-burgundy'
-                        : 'text-ink-secondary hover:text-ink'
-                    }`}
-                  >
-                    <span className="font-serif text-2xl font-medium">
-                      {t.nav[link.key]}
-                    </span>
-                    <span className="font-mono text-[13px] text-ink-faint">
-                      0{index + 1}
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
+      <div
+        id="mobile-navigation"
+        className={`overflow-hidden border-rule bg-paper transition-all duration-300 ease-out lg:hidden ${
+          isOpen ? 'max-h-[420px] border-t opacity-100' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <ul className="container-editorial divide-y divide-rule py-2">
+          {navigationLinks.map((link, index) => {
+            const isActive = activeSection === link.href;
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`flex items-center justify-between py-4 text-sm transition-colors ${
+                    isActive
+                      ? 'font-medium text-burgundy'
+                      : 'text-ink-secondary hover:text-ink'
+                  }`}
+                >
+                  <span className="font-serif text-2xl font-medium">
+                    {t.nav[link.key]}
+                  </span>
+                  <span className="font-mono text-[13px] text-ink-faint">
+                    0{index + 1}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </header>
   );
 }

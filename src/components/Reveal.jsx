@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Composant d'animation discrète à l'apparition lors du défilement.
+ * Animation fluide à l'apparition lors du défilement.
+ * Variantes : 'up' | 'left' | 'right' | 'scale' | 'wipe'
  */
-export default function Reveal({ children, delay = 0, className = '' }) {
+export default function Reveal({
+  children,
+  delay = 0,
+  variant = 'up',
+  className = '',
+}) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -18,7 +24,7 @@ export default function Reveal({ children, delay = 0, className = '' }) {
           observer.unobserve(element);
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
     );
 
     observer.observe(element);
@@ -29,7 +35,7 @@ export default function Reveal({ children, delay = 0, className = '' }) {
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`reveal ${isVisible ? 'is-visible' : ''} ${className}`}
+      className={`reveal reveal-${variant} ${isVisible ? 'is-visible' : ''} ${className}`}
     >
       {children}
     </div>

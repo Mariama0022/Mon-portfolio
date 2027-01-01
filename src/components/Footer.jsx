@@ -7,30 +7,28 @@ export default function Footer() {
   const { t, pick } = useLanguage();
 
   return (
-    <footer className="border-t border-rule bg-paper py-12 transition-colors duration-200">
+    <footer className="studio-band border-t border-white/10 py-10">
       <div className="container-editorial">
-        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-          {/* Signature */}
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
             <a
               href="#accueil"
-              className="font-serif text-2xl font-medium tracking-tight text-ink transition-colors hover:text-burgundy"
+              className="font-serif text-2xl font-medium tracking-tight text-[#F7F4EE] transition-colors hover:text-[#CC8093]"
             >
               {profile.fullName}
             </a>
-            <p className="mt-1 text-[13px] uppercase tracking-[0.12em] text-ink-muted">
+            <p className="mt-1 text-[13px] uppercase tracking-[0.12em] text-[#BEB5AB]">
               {t.footer.roleShort} · {pick(profile.location)}
             </p>
           </div>
 
-          {/* Navigation */}
           <nav aria-label={t.a11y.footerNav}>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] uppercase tracking-[0.12em] text-ink-muted">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] uppercase tracking-[0.12em] text-[#BEB5AB]">
               {navigationLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="transition-colors hover:text-burgundy"
+                    className="transition-colors hover:text-[#F7F4EE]"
                   >
                     {t.nav[link.key]}
                   </a>
@@ -39,34 +37,29 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Réseaux & retour en haut */}
           <div className="flex items-center gap-4">
-            {profile.github && (
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="text-ink-muted transition-colors hover:text-burgundy"
-              >
-                <Github className="h-4 w-4" aria-hidden="true" />
-              </a>
-            )}
-            {profile.linkedin && (
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="text-ink-muted transition-colors hover:text-burgundy"
-              >
-                <Linkedin className="h-4 w-4" aria-hidden="true" />
-              </a>
-            )}
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="text-[#BEB5AB] transition-colors hover:text-[#CC8093]"
+            >
+              <Github className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="text-[#BEB5AB] transition-colors hover:text-[#CC8093]"
+            >
+              <Linkedin className="h-4 w-4" aria-hidden="true" />
+            </a>
 
             <a
               href="#accueil"
-              className="inline-flex items-center gap-1.5 text-[13px] uppercase tracking-[0.12em] text-ink-secondary transition-colors hover:text-burgundy"
+              className="inline-flex items-center gap-1.5 text-[13px] uppercase tracking-[0.12em] text-[#E6DFD6] transition-colors hover:text-[#CC8093]"
               aria-label={t.a11y.backToTop}
             >
               <span>{t.footer.backToTop}</span>
@@ -75,7 +68,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-rule pt-6 text-sm text-ink-faint sm:flex-row sm:items-center">
+        <div className="mt-7 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-5 text-sm text-[#9E958A] sm:flex-row sm:items-center">
           <p>
             © {currentYear} {profile.fullName}. {t.footer.rights}
           </p>
